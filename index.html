@@ -150,5 +150,13 @@ window.TAI=tai;
 (async()=>{while(!window.READY)await cho(300);await cho(3000);while(window.BAN&&BAN())await cho(200);return navigator.serviceWorker.register('sw.js')})().then(()=>navigator.serviceWorker.ready).then(async()=>{
  while(!navigator.serviceWorker.controller)await cho(200);while(!window.READY)await cho(300);
  if(app)tai();else if(ios)noi('Bấm nút Chia sẻ, chọn Thêm vào MH chính để cài game')}).catch(()=>{});
-})()</script><script src="app.js?h=fac3f44489fe"></script><script>/* Đếm lượt mở: chỉ báo tên trang, không cookie, không gửi thông tin về bé. Mỗi lần mở cửa sổ tính một lượt, mất mạng thì bỏ qua. */(()=>{try{const k='dem-luot-vay';if(location.hostname!=='trungdoanhong.github.io'||navigator.webdriver||sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch('https://abacus.jasoncameron.dev/hit/goc-choi-cua-be-7k2m/vay',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{try{sessionStorage.removeItem(k)}catch{}})}catch{}})()</script>
+})()</script><script src="app.js?h=fac3f44489fe"></script><script>/* Đếm lượt mở, cộng dồn, không cookie, không nhận dạng ai: tên trang, đến từ đâu, loại máy, chơi quá 1, 5, 15 phút. Mỗi lần mở cửa sổ tính một lượt, mất mạng thì bỏ qua. */
+(()=>{try{const p='vay',k='dem-luot-'+p,S=sessionStorage,U=navigator.userAgent;if(location.hostname!=='trungdoanhong.github.io'||navigator.webdriver)return;
+const hit=x=>fetch('https://abacus.jasoncameron.dev/hit/goc-choi-cua-be-7k2m/'+x,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true});
+if(!S.getItem(k)){S.setItem(k,'1');hit(p).catch(()=>{try{S.removeItem(k)}catch{}});
+let h='';try{h=new URL(document.referrer).hostname}catch{}if(h===location.hostname)h='';
+const n=h==='project.imiu.info'?'hub':/instagram/i.test(h+U)?'ig':/facebook|FBAN|FBAV|messenger/i.test(h+U)||/[?&]fbclid=/.test(location.search)?'fb':/zalo/i.test(h+U)?'zalo':/tiktok|musical_ly|bytedance/i.test(h+U)?'tiktok':/(^|\.)(google|bing|coccoc|duckduckgo|yahoo)\./.test(h)?'tim':h?'khac':matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone?'cai':'thang';
+const m=/iPad|Tablet/i.test(U)||/Macintosh/.test(U)&&navigator.maxTouchPoints>1||/Android/.test(U)&&!/Mobile/.test(U)?'bang':/Mobi|iPhone|Android/i.test(U)?'thoai':'tinh';
+hit('nguon-'+p+'-'+n).catch(()=>{});hit('may-'+p+'-'+m).catch(()=>{})}
+if(p!=='trang-chung'){const q='choi-'+p;let s=+S.getItem(q)||0;const t=setInterval(()=>{if(document.visibilityState!=='visible')return;s+=10;try{S.setItem(q,s)}catch{}if(s===60||s===300||s===900)hit(q+'-'+s/60).catch(()=>{});if(s>=900)clearInterval(t)},10000);if(s>=900)clearInterval(t)}}catch{}})()</script>
 </body></html>
