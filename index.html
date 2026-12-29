@@ -1,5 +1,17 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><title>Tủ đồ lấp lánh</title>
+<html lang="vi"><head><meta charset="utf-8"><!--GOC-GUI--><script>/* Trò đã dọn về https://project.imiu.info. Mở bằng link cũ thì chuyển sang đó, mang theo tiến độ chơi. App đã cài thì chạy tiếp ở đây. Mất mạng cũng ở lại đây. */
+(() => { if (location.hostname !== 'trungdoanhong.github.io' || window.top !== window || !navigator.onLine || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true) return;
+  const app = location.pathname.split('/')[1], S = {}, G = { 'the-gioi-loai-kien': 'kien', 'the-gioi-loai-ong': 'ong', 'tu-do-lap-lanh': 'vay', 'be-doc-sach': 'sach' }; if (!G[app]) return;
+  let n = ''; try { n = new URL(document.referrer).hostname; } catch { /* vào thẳng */ }
+  try { sessionStorage.setItem('dem-luot-' + G[app], '1'); for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(app === 'be-doc-sach' ? 'bedocsach' : app)) S[k] = localStorage.getItem(k); } } catch { /* máy chặn lưu */ }
+  const goi = () => encodeURIComponent(JSON.stringify({ s: S, h: location.hash, n })), vua = () => goi().length < 9e5;
+  const di = () => { if (vua()) location.replace('https://project.imiu.info' + location.pathname + location.search + '#chuyen=' + goi()); };
+  document.documentElement.style.visibility = 'hidden'; setTimeout(() => { document.documentElement.style.visibility = ''; }, 6000);
+  if (vua()) return di();
+  // Địa chỉ web không dài vô hạn: ảnh váy nhiều quá thì gửi bản nhỏ hơn, vẫn quá thì bớt ảnh cũ nhất. Bản đầy đủ vẫn nằm lại ở địa chỉ cũ.
+  const nho = src => new Promise(ok => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = 440; c.height = Math.round(440 * i.height / i.width); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .62)); }; i.onerror = () => ok(src); i.src = src; });
+  (async () => { for (const k in S) try { const o = JSON.parse(S[k]); if (!o.album?.length) continue; for (const a of o.album) a.src = await nho(a.src); S[k] = JSON.stringify(o); while (o.album.length && !vua()) { o.album.pop(); S[k] = JSON.stringify(o); } } catch { /* không phải dữ liệu của trò */ } di(); })();
+})();</script><!--/GOC-GUI--><title>Tủ đồ lấp lánh</title>
 <meta name="description" content="Trò chơi thiết kế váy công chúa, giúp bé học tiếng Anh."><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lấp lánh"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#f7c9e0">
